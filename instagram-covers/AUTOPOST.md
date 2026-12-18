@@ -6,3 +6,4 @@
 - Reel recipe: pdftoppm -r 140 -png -f 1 -l 5 preview.pdf p ; fill tools/reel-frame.html ({{TITLE}}, {{PAGE_IMAGE_PATH}}) -> screenshot 1080x1920 with tools/shot.js (Playwright) ; ffmpeg zoompan+xfade, 5 frames x 3s, silent AAC track, libx264 yuv420p 1080x1920 ~14s -> reels/reel-N.mp4 ; commit, push branch instagram-covers ; post.
 - Caption format: "معاينة: <اسم المنتج> | المصمم الرقمي ✨ / وصف سطر / ملف Word قابل للتعديل، يصلك فور الدفع ⚡ / 🔗 رابط الطلب في البايو / hashtags (#المصمم_الرقمي #ملفات_مدرسية #معلمين #ريلز + 1-2 خاصة بالمنتج)". No prices.
 - After posting append the product to posted.json and push.
+- Font: reel frames use Tajawal ExtraBold (tools/Tajawal-ExtraBold.ttf, loaded by reel-frame.html via @font-face). Copy the font next to the html before running shot.js. For landscape PDF pages (e.g. 1867x1050) use width:980px;height:auto;top:50%;transform:translate(-50%,-45%) on .p instead of height:1180px.
