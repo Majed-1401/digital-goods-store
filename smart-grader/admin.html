@@ -16,7 +16,7 @@ label{display:grid;gap:5px;font-weight:700}input,button{font:inherit;min-height:
 <form id="add" class="box"><h2>طلب جديد</h2><label>رقم الطلب<span class="row"><input id="no" dir="ltr" autocomplete="off" required><button type="button" id="gen">توليد رقم</button></span></label><label>ملاحظة (اسم المشتري أو جواله)<input id="note" autocomplete="off" maxlength="120"></label><label>عدد الأجهزة المسموح<input id="max" type="number" min="1" max="20" value="2" inputmode="numeric"></label><button class="p">إضافة الطلب</button></form>
 <div id="sent" class="box card" hidden><h2>رسالة جاهزة للمشتري</h2><p id="txt" style="white-space:pre-line"></p><button id="copy">نسخ الرسالة</button></div>
 <div class="row"><h2 id="cnt"></h2></div><input id="q" type="search" placeholder="ابحث برقم الطلب أو الملاحظة" aria-label="بحث"><div id="list"></div></section></main>
-<script src="config.js"></script><script>
+<script src="config.js?v=e0b9b27b"></script><script>
 {
 const $ = i => document.getElementById(i), K = 'seg_adm'; let tok = null, O = []; try { tok = sessionStorage.getItem(K) || localStorage.getItem(K); } catch { }
 const say = (t, bad) => { $('msg').textContent = t || ''; $('msg').style.color = bad ? '#b3261e' : '#14503c'; };
