@@ -1,4 +1,4 @@
-# Daily autopost recipe (المصمم الرقمي — Instagram majed68156)
+# Daily autopost recipe (المصمم الرقمي — Instagram digitaldesigner.1)
 - Instagram account id (Windsor): 17841480378621265, connector `instagram`.
 - Only REELS (create_video_post, share_to_feed=true) succeed; image/carousel posts are rejected ("Application request limit reached"). Never retry a rejected post; report it.
 - Public file URLs: https://raw.githubusercontent.com/Majed-1401/digital-goods-store/instagram-covers/instagram-covers/<path>
