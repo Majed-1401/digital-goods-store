@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>انتقل المصحح الذكي</title><meta name="robots" content="noindex"><link rel="canonical" href="https://almosammem.github.io/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>انتقل المصحح الذكي</title><meta name="robots" content="noindex"><link rel="canonical" href="https://almosammem.smart-grader.workers.dev/"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14503c;color:#fff;font:500 17px/1.7 Tajawal,Tahoma,sans-serif;text-align:center}main{padding:24px;max-width:440px;display:grid;gap:14px}h1{margin:0;font-size:27px}p{margin:0}a,button{font:inherit;font-weight:700;min-height:54px;border-radius:12px;display:grid;place-items:center;border:1.5px solid #fff;text-decoration:none;cursor:pointer}a{background:#fff;color:#0d3a2b}button{background:none;color:#fff}[hidden]{display:none}</style></head>
-<body><main><h1>انتقلت الأداة إلى رابط جديد</h1><div id="d" hidden><p>لديك بيانات محفوظة على هذا الرابط القديم. نزّل نسختها، ثم استعدها من إعدادات الأداة في الرابط الجديد.</p></div><button id="b" hidden>تنزيل نسخة من بياناتي</button><a href="https://almosammem.github.io/">فتح almosammem.github.io</a></main>
+<body><main><h1>انتقلت الأداة إلى رابط جديد</h1><div id="d" hidden><p>لديك بيانات محفوظة على هذا الرابط القديم. نزّل نسختها، ثم استعدها من إعدادات الأداة في الرابط الجديد.</p></div><button id="b" hidden>تنزيل نسخة من بياناتي</button><a href="https://almosammem.smart-grader.workers.dev/">فتح almosammem.smart-grader.workers.dev</a></main>
 <script>
 { let d = null; try { d = localStorage.getItem('seg1'); const o = JSON.parse(d); if (!o || !(o.exams.length + o.students.length)) d = null; } catch { d = null; }
 navigator.serviceWorker?.getRegistrations().then(r => r.forEach(x => x.unregister())).catch(() => {});
 if (d) { document.getElementById('d').hidden = document.getElementById('b').hidden = false; document.getElementById('b').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([d], { type: 'application/json' })); a.download = 'نسخة المصحح الذكي.json'; a.click(); }; }
-else location.replace('https://almosammem.github.io/'); }
+else location.replace('https://almosammem.smart-grader.workers.dev/'); }
 </script></body></html>
