@@ -7,3 +7,7 @@
 - Caption format: "معاينة: <اسم المنتج> | المصمم الرقمي ✨ / وصف سطر / ملف Word قابل للتعديل، يصلك فور الدفع ⚡ / 🔗 رابط الطلب في البايو / hashtags (#المصمم_الرقمي #ملفات_مدرسية #معلمين #ريلز + 1-2 خاصة بالمنتج)". No prices.
 - After posting append the product to posted.json and push.
 - Font: reel frames use Tajawal ExtraBold (tools/Tajawal-ExtraBold.ttf, loaded by reel-frame.html via @font-face). Copy the font next to the html before running shot.js. For landscape PDF pages (e.g. 1867x1050) use width:980px;height:auto;top:50%;transform:translate(-50%,-45%) on .p instead of height:1180px.
+
+## TikTok (added 2026-12-22)
+- After the Instagram post succeeds, post the SAME reel to TikTok: connector `tiktok_organic`, account `_000USrH9OI9rpMfrfiqjrUL7hgMPU6qmUeX` (ملتقى التعليم), action `tiktok_organic_create_video_post`, same raw.githubusercontent.com video_url, caption = the Instagram caption (Arabic, no prices).
+- TikTok only downloads from domains verified for Windsor's app and the account needs the "TikTok Organic v2" publishing sign-in. If TikTok refuses the URL or the post, do NOT retry and do NOT use another host; just report it. A TikTok failure never blocks the Instagram post or the posted.json update.
