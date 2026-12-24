@@ -141,6 +141,24 @@ async function admin(e, req, url, action) {
     await run(e, "insert into product_files values(?,?,?,?,?)", id, pid, name, size, Date.now());
     return J({ ok: true });
   }
+  // ينقل ملفًا مشاركًا من Google Drive إلى R2. المعرّف ثابت لكل ملف ومنتج، فلا يتكرر عند إعادة المحاولة
+  if (action === "import") {
+    const b = await req.json().catch(() => ({})), src = String(b.drive ?? ""), pid = +b.product;
+    if (!/^[\w-]{20,60}$/.test(src)) throw new Bad("معرّف ملف Drive غير صحيح");
+    const p = await one(e, "select title from products where id=?", pid);
+    if (!p) throw new Bad("المنتج غير موجود");
+    const h = hex(await crypto.subtle.digest("SHA-256", enc.encode(`${pid}:${src}`))), id = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`;
+    if (await one(e, "select id from product_files where id=?", id)) return J({ ok: true, skipped: true });
+    const d = await fetch(`${e.DRIVE || "https://drive.usercontent.google.com"}/download?id=${src}&export=download&confirm=t`);
+    const cd = d.headers.get("Content-Disposition") ?? "", ext = (decodeURIComponent((cd.match(/filename\*=UTF-8''([^;]+)/i) ?? cd.match(/filename="([^"]+)"/i))?.[1].replace(/%(?![0-9a-f]{2})/gi, "%25") ?? "").match(/\.(pdf|docx?|pptx?|xlsx?|zip)$/i) ?? [])[1]?.toLowerCase();
+    if (!d.ok || !ext) { await d.body?.cancel(); throw new Bad("تعذر تنزيل الملف من Drive، تأكد أنه مشارك لمن لديه الرابط", 502); }
+    const len = +(d.headers.get("Content-Length") ?? 0), body = len ? d.body : await d.arrayBuffer(), size = len || body.byteLength;
+    if (!size) throw new Bad("الملف فارغ", 502);
+    await e.FILES.put("files/" + id, body);
+    const name = `${p.title}${b.label ? " - " + String(b.label) : ""}`.replace(/[\\/:*?"<>|]/g, " ").replace(/\s+/g, " ").trim().slice(0, 180) + "." + ext;
+    await run(e, "insert or ignore into product_files values(?,?,?,?,?)", id, pid, name, size, Date.now());
+    return J({ ok: true, name });
+  }
   if (action === "data") {
     const r = new Date(Date.now() + 108e5), month = Date.UTC(r.getUTCFullYear(), r.getUTCMonth(), 1) - 108e5;
     const fs = await all(e, "select * from product_files order by created_at"), sold = await all(e, "select product_id p,count(*) n from order_items i join orders o on o.id=i.order_id where o.status='paid' group by 1");
