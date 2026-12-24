@@ -1,0 +1,9 @@
+{
+  "name": "digital-designer-store",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/api/*", "/media/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "digital-designer-store", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "digital-designer-files" }],
+  "observability": { "enabled": true }
+}

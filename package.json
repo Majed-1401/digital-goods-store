@@ -1,0 +1,1 @@
+{"name":"digital-designer-store","private":true,"type":"module","scripts":{"deploy":"wrangler deploy && wrangler d1 migrations apply DB --remote"},"devDependencies":{"wrangler":"^4.45.0"}}

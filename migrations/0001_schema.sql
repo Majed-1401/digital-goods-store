@@ -1,0 +1,12 @@
+create table products(id integer primary key autoincrement,title text not null,category text not null,price_h integer not null check(price_h>=100),old_h integer,formats text not null default '[]',includes text not null default '[]',image text not null default '',preview_url text,best integer not null default 0,fresh integer not null default 0,active integer not null default 1,sort integer not null default 0);
+create table product_files(id text primary key,product_id integer not null references products(id),name text not null,size integer not null default 0,created_at integer not null);
+create index files_product on product_files(product_id);
+create table coupons(code text primary key,percent integer not null check(percent between 1 and 90),active integer not null default 1,expires_on text,max_uses integer);
+create table orders(id integer primary key autoincrement,token text not null unique,status text not null default 'pending' check(status in('pending','paid','refunded')),name text not null,email text not null,total_h integer not null check(total_h>=100),discount_h integer not null default 0,coupon text,invoice_id text,pay_url text,created_at integer not null,paid_at integer,mailed_at integer);
+create index orders_email on orders(email);
+create table order_items(order_id integer not null references orders(id),product_id integer not null references products(id),title text not null,price_h integer not null,downloads integer not null default 0,primary key(order_id,product_id));
+create index items_product on order_items(product_id);
+create table settings(key text primary key,value text not null default '');
+create table private(key text primary key,value text not null);
+create table login_tries(ip text not null,at integer not null);
+insert into sqlite_sequence(name,seq) values('orders',1000);
